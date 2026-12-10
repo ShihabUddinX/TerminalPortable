@@ -2,7 +2,11 @@ ${SegmentFile}
 !include WinMessages.nsh
 !include "StrFunc.nsh"
 Var strPath
+
 ${StrRep}
+${StrStr}
+
+Var Lang
 
 ${SegmentPrePrimary}
     ReadRegStr $0 HKLM "Software\Microsoft\Windows NT\CurrentVersion" "CurrentBuild"
@@ -53,6 +57,118 @@ json_close_input:
     Delete "$1"
 
 json_update_done:
+
+
+;=== Detect PortableApps.com Language ===
+ReadEnvStr $0 PortableApps.comLocaleglibc
+ReadEnvStr $1 PAL:_IgnoreLanguage
+
+${If} $0 != ""
+${AndIf} $1 != "true"
+
+    ;=== Default Language ===
+    StrCpy $Lang "en-US"
+
+    ;=== Language Mapping ===
+    ${If} $0 == "de_DE"
+        StrCpy $Lang "de-DE"
+    ${ElseIf} $0 == "en_US"
+        StrCpy $Lang "en-US"
+    ${ElseIf} $0 == "es_ES"
+        StrCpy $Lang "es-ES"
+    ${ElseIf} $0 == "fr_FR"
+        StrCpy $Lang "fr-FR"
+    ${ElseIf} $0 == "it"
+        StrCpy $Lang "it-IT"
+    ${ElseIf} $0 == "ja"
+        StrCpy $Lang "ja-JP"
+    ${ElseIf} $0 == "ko"
+        StrCpy $Lang "ko-KR"
+    ${ElseIf} $0 == "pt"
+    ${OrIf} $0 == "pt_BR"
+        StrCpy $Lang "pt-BR"
+    ${ElseIf} $0 == "ru"
+        StrCpy $Lang "ru-RU"
+    ${ElseIf} $0 == "sr"
+        StrCpy $Lang "sr-Cyrl-RS"
+    ${ElseIf} $0 == "uk"
+        StrCpy $Lang "uk-UA"
+    ${ElseIf} $0 == "zh_CN"
+        StrCpy $Lang "zh-CN"
+    ${EndIf}
+
+    ;=== Update settings.json ===
+    StrCpy $0 "$EXEDIR\Data\settings\settings.json"
+
+    ${If} ${FileExists} "$0"
+
+        StrCpy $1 "$0.tmp"
+
+        ClearErrors
+        FileOpen $2 "$0" r
+        IfErrors language_update_done
+
+        ClearErrors
+        FileOpen $3 "$1" w
+        IfErrors language_close_input
+
+language_update_loop:
+        ClearErrors
+        FileRead $2 $4
+        IfErrors language_update_finished
+
+        ; Find the language property.
+        ${StrStr} $5 $4 '"language": "'
+
+        ${If} $5 != ""
+
+            ; Find the end of the existing language value.
+            ${StrStr} $6 $5 '",'
+
+            ${If} $6 != ""
+
+                ; Calculate the replacement positions.
+                StrLen $7 $4
+                StrLen $8 $5
+                IntOp $7 $7 - $8
+
+                StrLen $8 '"language": "'
+
+                StrLen $9 $5
+                StrLen $R0 $6
+                IntOp $9 $9 - $R0
+                IntOp $R0 $7 + $9
+
+                ; Preserve the prefix and suffix.
+                StrCpy $R1 $4 $7
+                StrCpy $R2 $4 "" $R0
+
+                ; Replace only the language value.
+                StrCpy $4 '$R1"language": "$Lang$R2'
+
+            ${EndIf}
+        ${EndIf}
+
+        FileWrite $3 "$4"
+        Goto language_update_loop
+
+language_update_finished:
+        FileClose $2
+        FileClose $3
+
+        Delete "$0"
+        Rename "$1" "$0"
+        Goto language_update_done
+
+language_close_input:
+        FileClose $2
+        Delete "$1"
+
+language_update_done:
+
+    ${EndIf}
+
+${EndIf}
 !macroend
 
 
