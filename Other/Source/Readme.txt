@@ -8,35 +8,29 @@ LICENSE
 
 This package's installer and launcher are released under the GPL. The launcher
 is the PortableApps.com Launcher, available with full source and documentation
-from http://portableapps.com/development. We request that developers using the
+from https://portableapps.com/development. We request that developers using the
 PortableApps.com Launcher please leave this directory intact and unchanged.
 
 USER CONFIGURATION
 ==================
 
 Some configuration in the PortableApps.com Launcher can be overridden by the
-user in an INI file next to GoogleEarthProPortable.exe called GoogleEarthProPortable.ini.
+user in an INI file next to TerminalPortable.exe called TerminalPortable.ini.
 If you are happy with the default options, it is not necessary, though.  There
 is an example INI included with this package to get you started.  To use it,
-copy AppNamePortable.ini from this directory to GoogleEarthProPortable.ini next to
-GoogleEarthProPortable.exe. The options in the INI file are as follows:
-
+copy AppNamePortable.ini from this directory to TerminalPortable.ini next to
+TerminalPortable.exe. The options in the INI file are as follows:
+   [TerminalPortable]
+   CustomPATH=
    AdditionalParameters=
    DisableSplashScreen=false
    RunLocally=false
-   EnableCache=false
-
-(There is no need for an INI header in this file; if you have one, though, it
-won't damage anything.)
 
 The AdditionalParameters entry allows you to pass additional command-line
 parameters to the application.
 
 The DisableSplashScreen entry allows you to run the launcher without the splash
 screen showing up.  The default is false.
-
-The EnableCache entry allows you to set the Cache to \Data\Cache folder if true.
-  The default is false.
 
 The RunLocally entry allows you to run the portable application from a read-
 only medium. This is known as Live mode. It copies what it needs to to a
@@ -47,5 +41,8 @@ viruses and you'd like to keep your device set to read-only. As a consequence
 of this technique, any changes you make during the Live mode session aren't
 saved back to your device.  The default is false.
 
-There may be other values also permitted in the user configuration file by the
-portable application; refer to help.html for any details of them.
+The CustomPATH entry allows yo to set custom path for TerminalPortable
+Its used like this:
+
+    CustomPATH=\PortableApps\CommonFiles\Node64;\PortableApps\CommonFiles\Python
+Without any drive letter!

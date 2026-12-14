@@ -1,6 +1,7 @@
 ${SegmentFile}
 !include WinMessages.nsh
 !include "StrFunc.nsh"
+!include LogicLib.nsh
 Var strPath
 
 ${StrRep}
@@ -245,6 +246,11 @@ ${SegmentInit}
 		StrCpy $strPath "$1\CommonFiles\OpenJDK\bin"
 	${EndIf}
     ${SetEnvironmentVariablesPath} JAVA_HOME "$strPath"
+    
+	ReadINIStr $0 "$EXEDIR\TerminalPortable.ini" "TerminalPortable" "CustomPATH"
+	${If} $0 != ""
+		${SetEnvironmentVariablesPath} "CustomPATH" "$0"
+	${EndIf}
 !macroend
 
 
