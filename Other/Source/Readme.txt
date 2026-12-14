@@ -1,48 +1,87 @@
-The base application's source code is available from the portable app's
-homepage listed in the help.html file (if applicable).
+The base application's source code is available from the portable app's homepage, listed in the help.html file (if applicable).
 
-Details of most other things are available there as well.
+Additional information about the application and its features is also available on the homepage.
 
 LICENSE
 =======
 
-This package's installer and launcher are released under the GPL. The launcher
-is the PortableApps.com Launcher, available with full source and documentation
-from https://portableapps.com/development. We request that developers using the
-PortableApps.com Launcher please leave this directory intact and unchanged.
+This package's installer and launcher are released under the GPL.
+
+The launcher is the PortableApps.com Launcher, which is available with its full source code and documentation at:
+https://portableapps.com/development
+
+Developers using the PortableApps.com Launcher are requested to leave this directory intact and unchanged.
 
 USER CONFIGURATION
 ==================
 
-Some configuration in the PortableApps.com Launcher can be overridden by the
-user in an INI file next to TerminalPortable.exe called TerminalPortable.ini.
-If you are happy with the default options, it is not necessary, though.  There
-is an example INI included with this package to get you started.  To use it,
-copy AppNamePortable.ini from this directory to TerminalPortable.ini next to
-TerminalPortable.exe. The options in the INI file are as follows:
+Some of the PortableApps.com Launcher settings can be customized by the user through an INI file named TerminalPortable.ini, placed next to TerminalPortable.exe.
+
+If you are happy with the default settings, no additional configuration is required. An example INI file is included with this package to help you get started.
+
+To use it, copy AppNamePortable.ini from this directory, rename it to TerminalPortable.ini, and place it next to TerminalPortable.exe.
+
+The available options are:
+
    [TerminalPortable]
    CustomPATH=
    AdditionalParameters=
    DisableSplashScreen=false
    RunLocally=false
+   Java=auto
+   Java64=auto
 
-The AdditionalParameters entry allows you to pass additional command-line
-parameters to the application.
+The AdditionalParameters entry allows you to pass additional command-line parameters to the application when launching it.
 
-The DisableSplashScreen entry allows you to run the launcher without the splash
-screen showing up.  The default is false.
+The DisableSplashScreen entry allows you to run the launcher without displaying the splash screen. The default value is false.
 
-The RunLocally entry allows you to run the portable application from a read-
-only medium. This is known as Live mode. It copies what it needs to to a
-temporary directory on the host computer, runs the application, and then
-deletes it afterwards, leaving nothing behind. This can be useful for running
-the application from a CD or if you work on a computer that may have spyware or
-viruses and you'd like to keep your device set to read-only. As a consequence
-of this technique, any changes you make during the Live mode session aren't
-saved back to your device.  The default is false.
+The RunLocally entry allows you to run the portable application from read-only media. This feature is known as Live Mode.
 
-The CustomPATH entry allows yo to set custom path for TerminalPortable
-Its used like this:
+When enabled, the launcher copies the required application files to a temporary directory on the host computer, runs the application from there, and deletes the temporary files after the application closes.
 
-    CustomPATH=\PortableApps\CommonFiles\Node64;\PortableApps\CommonFiles\Python
-Without any drive letter!
+This can be useful when running the application from a CD or when using a computer that may be compromised by spyware or viruses, allowing you to keep your portable device write-protected.
+
+Please note that any changes made during a Live Mode session will not be saved back to your portable device.
+
+The default value is false.
+
+The CustomPATH entry allows you to specify additional directories to be added to the application's PATH environment variable.
+
+Multiple directories can be specified by separating them with semicolons (;).
+
+For example:
+
+   CustomPATH=\PortableApps\CommonFiles\Node64;\PortableApps\CommonFiles\Python
+
+Important: Custom paths can be specified without using a drive letter. All paths are resolved relative to the root of the drive containing TerminalPortable.exe.
+
+The Java entry allows you to configure Java runtime detection for 32-bit launchers.
+
+The Java64 entry allows you to configure Java runtime detection for 64-bit launchers.
+
+Both entries support the following values:
+
+   auto    Automatically detect Java in the CommonFiles directory.
+   false   Disable automatic Java detection for the corresponding architecture.
+   Folder  Specify a custom Java folder name inside the CommonFiles directory.
+
+For example:
+
+   Java=auto
+   Java64=auto
+
+This enables automatic Java detection for both architectures.
+
+To disable Java detection for 32-bit launchers while keeping automatic detection enabled for 64-bit launchers:
+
+   Java=false
+   Java64=auto
+
+To use custom Java folders:
+
+   Java=Java
+   Java64=OpenJDK64
+
+Custom folder names are resolved relative to the CommonFiles directory on the drive containing TerminalPortable.exe.
+
+The launcher checks the appropriate Java folder for the Java executable and sets the JAVA_HOME environment variable when a valid Java installation is found.
