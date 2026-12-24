@@ -4,6 +4,7 @@ ${SegmentFile}
 Var TerminalJava
 Var TerminalJava64
 Var strPath
+Var FullAppDir
 
 ${SegmentPrePrimary}
 
@@ -144,8 +145,9 @@ ${SegmentInit}
 	${If} $1 == "ARM"
 
 		${ReadLauncherConfig} $ProgramExecutable Launch ProgramExecutableARM64
-		${SetEnvironmentVariablesPath} FullAppDir "$EXEDIR\App\TerminalARM64"
-
+		StrCpy $FullAppDir "$EXEDIR\App\TerminalARM64"
+		${SetEnvironmentVariablesPath} FullAppDir "$FullAppDir"
+		
 		; Move Architecture-Specific Resources
 		Rename "$EXEDIR\App\Terminal\ProfileGeneratorIcons" "$EXEDIR\App\TerminalARM64\ProfileGeneratorIcons"
 		Rename "$EXEDIR\App\Terminal64\ProfileGeneratorIcons" "$EXEDIR\App\TerminalARM64\ProfileGeneratorIcons"
@@ -167,7 +169,8 @@ ${SegmentInit}
 
 		${If} $Bits = 64
 
-			${SetEnvironmentVariablesPath} FullAppDir "$EXEDIR\App\Terminal64"
+			StrCpy $FullAppDir "$EXEDIR\App\Terminal64"
+			${SetEnvironmentVariablesPath} FullAppDir "$FullAppDir"
 
 			; Move Architecture-Specific Resources
 			Rename "$EXEDIR\App\Terminal\ProfileGeneratorIcons" "$EXEDIR\App\Terminal64\ProfileGeneratorIcons"
@@ -188,7 +191,8 @@ ${SegmentInit}
 
 		${Else}
 
-			${SetEnvironmentVariablesPath} FullAppDir "$EXEDIR\App\Terminal"
+			StrCpy $FullAppDir "$EXEDIR\App\Terminal"
+			${SetEnvironmentVariablesPath} FullAppDir "$FullAppDir"
 
 			; Move Architecture-Specific Resources
 			Rename "$EXEDIR\App\Terminal64\ProfileGeneratorIcons" "$EXEDIR\App\Terminal\ProfileGeneratorIcons"
@@ -209,7 +213,11 @@ ${SegmentInit}
 
 		${EndIf}
 	${EndIf}
+	; Create .portable File
 
+	FileOpen $0 "$FullAppDir\.portable" w
+	FileWrite $0 ""
+	FileClose $0
 
 	; Configure Java
 
@@ -316,5 +324,9 @@ ${SegmentPostPrimary}
 	${Loop}
 
 	FindClose $0
+	
+	; Delete .portable File
+
+	Delete "$FullAppDir\.portable"
 
 !macroend
